@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f6f2">
+    <title>Paper &amp; Objects — Desk essentials</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-content">
+        <a class="brand" href="/">Paper <i>&amp;</i> Objects</a>
+        <a class="cart-link" href="#cart">Cart <span id="cart-count">0</span></a>
+      </div>
+    </header>
+    <main class="shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Paper, pens &amp;<br><em>desk goods.</em></h1>
+          <a class="hero-link" href="#catalog-title">Browse the catalog <span aria-hidden="true">↓</span></a>
+        </div>
+        <img class="hero-image" src="/images/desk-still-life.png" alt="" width="1536" height="1024" fetchpriority="high">
+      </section>
+      <div class="layout">
+        <section aria-labelledby="catalog-title">
+          <h2 class="section-title" id="catalog-title">Desk essentials</h2>
+          <p id="catalog-status" role="status">Loading products…</p>
+          <button id="reload" type="button" hidden>Reload products</button>
+          <ul class="products" id="products"></ul>
+        </section>
+        <aside class="cart" id="cart" aria-labelledby="cart-title">
+          <div class="cart-heading">
+            <h2 id="cart-title">Your cart</h2>
+            <span id="cart-item-count">0 items</span>
+          </div>
+          <div class="empty-cart" id="empty-cart">
+            <span class="empty-icon" aria-hidden="true"></span>
+            <p>Your cart is empty.</p>
+          </div>
+          <ul id="cart-items"></ul>
+          <dl class="totals">
+            <div><dt>Subtotal</dt><dd id="subtotal">$0.00</dd></div>
+            <div><dt>Total <small>USD</small></dt><dd id="total">$0.00</dd></div>
+          </dl>
+          <button class="checkout" id="checkout" type="button" disabled>Place order</button>
+          <p id="order-error" role="alert"></p>
+          <p id="receipt" role="status"></p>
+        </aside>
+      </div>
+      <p class="visually-hidden" id="cart-announcement" role="status"></p>
+    </main>
+    <template id="product-template">
+      <li class="product">
+        <div class="product-photo" aria-hidden="true"></div>
+        <div class="product-content">
+          <span class="category"></span>
+          <h3></h3>
+          <p class="description"></p>
+          <div class="product-footer">
+            <div><strong class="price"></strong><span class="stock"></span></div>
+            <button class="add" type="button">Add to cart</button>
+          </div>
+        </div>
+      </li>
+    </template>
+    <template id="cart-template">
+      <li class="cart-item">
+        <div class="product-photo" aria-hidden="true"></div>
+        <div class="cart-item-details">
+          <div class="line"><strong class="name"></strong><span class="line-total"></span></div>
+          <div class="line">
+            <div class="quantity">
+              <button type="button" data-action="decrease">−</button>
+              <span></span>
+              <button type="button" data-action="increase">+</button>
+            </div>
+            <button class="remove" type="button" data-action="remove">Remove</button>
+          </div>
+          <p class="stock-issue"></p>
+        </div>
+      </li>
+    </template>
+  </body>
+</html>
